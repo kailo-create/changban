@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>長伴｜長照決策陪伴</title>
+<meta name="claude:search" content="Home page prototype for a long-term care decision service for families, in Traditional Chinese. Explains the promise of peace of mind, a five-stop journey from hospital discharge to settling in, a working subsidy calculator by care level and welfare status, the four-step process, four promises, an FAQ and legal notes. Calm plum and coral service site modeled on a matching-platform landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.preview{background:var(--tag);color:var(--tagink);font-size:14px;text-align:center;padding:8px 16px}
+.utility{background:var(--field);color:var(--soft);font-size:13px;padding:6px max(5vw,16px)}
+.utility .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+.hero{background:var(--band);color:var(--bandink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:17px;margin:16px 0 22px;opacity:.92;max-width:32em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 20px;margin:20px 0 0;padding:0;list-style:none;font-size:14px}
+.checks li::before{content:"✓ ";color:var(--acc)}
+.card{background:var(--card);color:var(--ink);border-radius:16px;padding:20px 22px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(80,60,40,.08);position:relative;margin:-56px 18px 0}
+.pic{display:flex;flex-direction:column}
+.scene{border-radius:20px;overflow:hidden;background:var(--wall);aspect-ratio:16/8}
+.scene svg{display:block;width:100%;height:100%}
+.card .hd{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:10px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.opt:last-of-type{border:0}
+.opt .track{grid-column:1/-1}
+.track{height:12px;background:var(--field);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--bar);border-radius:6px;transform-origin:left;animation:grow .9s ease-out both}
+.opt.pick .track i{background:var(--acc)}
+.opt b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{background:var(--tag);color:var(--tagink);font-size:12px;padding:0 8px;border-radius:999px;margin-left:6px;white-space:nowrap}
+.card .v{margin-top:12px;background:var(--field);border-radius:8px;padding:10px 12px;font-size:15px}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.track i{animation:none}}
+.belief{background:var(--field);color:var(--ink)}
+.belief .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.belief h2{color:var(--ink);font-size:clamp(24px,3vw,30px)}
+.belief p{line-height:1.9;margin:0 0 14px;color:var(--soft)}
+.belief .strong{color:var(--ink);font-weight:500}
+.sec{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.sec.alt{background:light-dark(#f7f3ed,#201e1b)}
+.head{margin-bottom:22px}
+.head p{color:var(--soft);margin:4px 0 0}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;background:var(--card)}
+.svc:hover{border-color:var(--acc)}
+.svc p{margin:0;font-size:15px;color:var(--soft)}
+.svc .more{margin-top:auto;color:var(--acc);font-weight:500;font-size:15px}
+.svc .more::after{content:" →"}
+.stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.stations li{counter-increment:s;padding:0 14px 0 0;position:relative}
+.stations li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--bar);color:var(--ink);font-weight:600;font-family:"Noto Serif TC",serif;position:relative;z-index:1}
+.stations li:last-child::before{background:var(--acc);border-color:var(--acc);color:#fff}
+.stations li::after{content:"";position:absolute;top:19px;left:40px;right:0;height:2px;background:var(--line)}
+.stations li:last-child::after{display:none}
+.stations b{display:block;margin:12px 0 4px;font-family:"Noto Serif TC",serif;font-size:18px}
+.stations p{margin:0;font-size:15px;color:var(--soft)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.inputs{display:grid;gap:16px}
+.inputs label{display:block;font-weight:500;margin-bottom:6px}
+.inputs select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.result{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.result .big{font-family:"Noto Serif TC",serif;font-size:clamp(34px,4vw,46px);font-weight:600;color:var(--ink);white-space:nowrap;line-height:1.1}
+.result .big small{font-size:16px;color:var(--soft);font-weight:400}
+.rrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.rrow span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.rrow{flex-wrap:wrap}.rrow span:last-child{margin-left:auto}}
+.small{font-size:14px;color:var(--soft)}
+.small a{color:inherit}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:t}
+.steps li{counter-increment:t;border-top:2px solid var(--bar);padding-top:12px}
+.steps li::before{content:"第 " counter(t) " 步";color:var(--soft);font-size:14px;letter-spacing:.04em}
+.steps h3{margin:4px 0 6px}
+.steps p{margin:0;font-size:15px;color:var(--soft)}
+.promises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.promises div{border-radius:16px;padding:22px 24px;background:var(--field)}
+.promises h3{font-size:18px;margin-bottom:6px}
+.promises h3::before{content:"✓ ";color:var(--acc)}
+.promises p{margin:0;font-size:15px;color:var(--soft)}
+.together{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 40px;align-items:start}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tlist li{background:var(--field);border-radius:14px;padding:14px 18px}
+.tlist b{display:block}
+.tlist span{font-size:15px;color:var(--soft)}
+@media(max-width:860px){.together{grid-template-columns:minmax(0,1fr)}}
+.founder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.fq{font-family:"Noto Serif TC",serif;font-size:clamp(20px,2.2vw,24px);line-height:1.6;color:var(--soft);margin:14px 0 0}
+.route{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:0}
+.route li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:18px}
+.route li::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.route li:last-child::after{display:none}
+.stop{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--bar);font-family:"Noto Serif TC",serif;color:var(--ink)}
+.route .arrive .stop{background:var(--acc);border-color:var(--acc);color:#fff}
+.route b{display:block;padding-top:9px}
+.route p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.founder>div>p{line-height:1.9}
+.founder cite{display:block;font-style:normal;color:var(--soft);font-size:15px;margin-top:8px}
+.founder cite::before{content:"— "}
+@media(max-width:860px){.founder{grid-template-columns:minmax(0,1fr);gap:20px}}
+.todo{border:1px dashed var(--wood);background:var(--card);border-radius:16px;padding:24px;max-width:760px}
+.todo h2{font-size:22px}
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
+.faq p{margin:10px 0 0;color:var(--soft)}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.fcols h3{font-size:16px;margin-bottom:8px;color:var(--ink)}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fcols a{text-decoration:none}
+.legal{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:4px}
+.legal p{margin:0}
+@media(max-width:900px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.belief .wrap,.calc{grid-template-columns:minmax(0,1fr)}.stations{grid-template-columns:minmax(0,1fr);gap:16px}.stations li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:0}.stations li::after{display:none}.stations b{margin:6px 0 2px}.stations p{grid-column:2}}
+@media(max-width:600px){.services,.steps,.promises,.fcols{grid-template-columns:minmax(0,1fr)}.card{margin:-40px 8px 0}}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none}
+.tcard:hover{border-color:var(--acc)}
+.tcard b{font-family:"Noto Serif TC",serif;font-weight:500;font-size:19px;line-height:1.4}
+.tcard .more{margin-top:auto;padding-top:8px;color:var(--acc);font-weight:500}
+.tcard .more::after{content:" →"}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="preview">網站預覽版：試算可以用，表單還不會送出資料。</div>
+<div class="utility"><div class="wrap"><span>政府長照專線 1966（免費）</span><span>服務地區：大台北（台北、新北）、台中</span></div></div>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" style="vertical-align:-8px;margin-right:8px"><circle cx="15" cy="11" r="5" fill="var(--wood)"/><circle cx="27" cy="14" r="4" fill="var(--acc)"/><path d="M6 34c0-8 4-14 9-14s9 6 9 14" fill="var(--wood)"/><path d="M19 34c0-7 3.5-12 8-12s8 5 8 12" fill="var(--acc)"/></svg>長伴<small>長照決策陪伴</small></a>
+<a href="#calc">補助試算</a>
+<a href="sample-report.html">示範報告</a>
+<a href="together.html">回饋社會</a>
+<a href="#faq">常見問題</a>
+<a class="cta" href="request.html">免費諮詢</a>
+</div></nav>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>你不孤單，<br>這條路我們陪你走。</h1>
+<p class="lead">長輩突然中風、跌倒、要出院，家人通常只有一兩週可以決定。很多人只告訴你哪裡有床，我們陪你選到安心：幫你把在家照顧、請外籍看護、住機構三條路攤開來比，算出扣掉補助後每月實際要付多少，陪你找到有空床、條件對得上的機構。</p>
+<div class="acts">
+<a class="btn" href="request.html">長輩快出院了</a>
+<a class="btn ghost" href="#calc">先算補助</a>
+</div>
+<ul class="checks"><li>家屬全程免費</li><li>陪到長輩安頓好</li><li>不經手任何費用</li><li>合作機構一律標明</li></ul>
+</div>
+<div class="pic">
+<div class="scene"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="400" height="200" fill="var(--wall)"/>
+<rect x="200" y="18" width="160" height="120" rx="8" fill="var(--card)" opacity=".9"/>
+<circle cx="296" cy="64" r="26" fill="var(--sun)" opacity=".8"/>
+<path d="M200 112 Q250 88 292 104 T360 96 V138 H200Z" fill="var(--plant)" opacity=".35"/>
+<rect x="278" y="18" width="4" height="120" fill="var(--wall)"/><rect x="200" y="76" width="160" height="4" fill="var(--wall)"/>
+<rect x="190" y="136" width="180" height="8" rx="3" fill="var(--wood)"/>
+<rect x="0" y="176" width="400" height="24" fill="var(--wood)" opacity=".35"/>
+<path d="M60 176 h44 l-6 -34 h-32z" fill="var(--wood)"/>
+<path d="M82 142 c-22 -10 -30 -34 -18 -52 c6 18 14 26 18 52z M82 142 c16 -14 30 -36 22 -60 c-10 20 -18 32 -22 60z M82 142 c-4 -22 -2 -46 8 -64 c4 22 0 40 -8 64z" fill="var(--plant)"/>
+<path d="M130 176 v-46 q0 -14 14 -14 h34 q14 0 14 14 v46" fill="none" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/>
+<rect x="126" y="140" width="70" height="14" rx="7" fill="var(--field)"/>
+</svg></div>
+<figure class="card">
+<div class="hd"><span>示範：CMS 第 7 級、鼻胃管</span><span>每月實際自付</span></div>
+<div id="opts"></div>
+<div class="v">平日家裡沒人能接手，<b>建議先住機構</b>，3 個月內再評估外籍看護。</div>
+<figcaption class="small" style="margin-top:10px">案例虛構，部分金額為示範假設。<a href="sample-report.html">看完整示範報告</a></figcaption>
+</figure>
+</div>
+</div>
+</header>
+
+<section class="sec belief">
+<div class="wrap">
+<div><h2>你不是不孝。</h2>
+<p style="margin:12px 0 0;font-size:18px;color:var(--soft)">把長輩交給專業照顧，是另一種愛他的方式。</p></div>
+<div>
+<p>很多家屬在做決定的時候，心裡最重的不是錢，是愧疚：怕別人說閒話，怕長輩覺得被丟下，怕自己選錯。</p>
+<p>可是照顧是專業的事。鼻胃管、翻身、夜裡的照護，交給有護理人員的地方，常常是對長輩、也對你自己最好的安排。不管最後選哪一條路，都不是錯。</p>
+<p>做這個決定的時候，你常常是一個人：兄弟姊妹意見不同，長輩不想離開家，你一邊上班一邊跑醫院。</p>
+<p class="strong">你不孤單。我們不幫你做決定，我們陪你把選項看清楚，陪你走到長輩安頓好。</p>
+<p><a class="btn" href="request.html">跟我們說說長輩的狀況</a></p>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head"><h2>我們可以幫你做的事</h2></div>
+<div class="services">
+<a class="svc" href="sample-report.html"><h3>照顧方案比較</h3><p>在家照顧、外籍看護、住機構，三條路並排比較花費和家人的負擔。</p><span class="more">看示範報告</span></a>
+<a class="svc" href="#calc"><h3>長照補助試算</h3><p>輸入長照等級和福利身分，馬上知道每月有多少政府額度、自己付多少。</p><span class="more">馬上試算</span></a>
+<a class="svc" href="request.html"><h3>找有空床的機構</h3><p>依鼻胃管、失智、預算、距離篩選，電話確認空床和完整收費。</p><span class="more">留下需求</span></a>
+<a class="svc" href="#faq"><h3>入住後回訪</h3><p>入住後我們會回訪，確認費用跟當初說的一樣、照顧有沒有問題。</p><span class="more">了解更多</span></a>
+</div>
+</div>
+</section>
+
+<section class="sec alt">
+<div class="wrap">
+<div class="head"><h2>從慌亂到安心，會經過這五站</h2><p>你現在在哪一站都沒關係，從這裡開始就好。</p></div>
+<ol class="stations">
+<li><b>接到通知</b><p>醫院說快可以出院了，或長輩在家越來越需要人照顧。</p></li>
+<li><b>看清楚</b><p>長照等級、身體狀況、家裡的人力和預算，全部攤開來。</p></li>
+<li><b>算清楚</b><p>三條路扣掉補助後，每個月實際要付多少。</p></li>
+<li><b>去看看</b><p>挑兩三家條件對得上、有空床的機構，實際去參觀。</p></li>
+<li><b>安頓好</b><p>長輩住得習慣，費用跟說好的一樣，你可以安心上班、睡覺。</p></li>
+</ol>
+</div>
+</section>
+
+<section class="sec" id="calc">
+<div class="wrap">
+<div class="head"><h2>長照補助試算</h2><p>先看清楚政府每月幫多少，再決定怎麼照顧。</p></div>
+<div class="calc">
+<div class="inputs">
+<div><label for="lv">長照需要等級（照管專員評估的 CMS 等級）</label><select id="lv"></select></div>
+<div><label for="id">福利身分</label><select id="id"><option value="0.16">一般戶</option><option value="0.05">中低收入戶</option><option value="0">低收入戶</option></select></div>
+<div><label for="fw">家裡有沒有請外籍看護</label><select id="fw"><option value="0">沒有</option><option value="1">有</option></select></div>
+<p class="small">數字只在你的手機上計算，不會送出。還不知道等級？請打 1966 申請照管專員到家評估，免費。</p>
+</div>
+<div class="result" aria-live="polite">
+<span class="small">政府每月照顧及專業服務額度</span>
+<div class="big" id="quota"></div>
+<div class="rrow"><span>政府補助比例</span><span id="sub"></span></div>
+<div class="rrow"><span>用滿額度時，你每月自付</span><span id="self"></span></div>
+<div class="rrow"><span>如果改住機構（中、重度失能）</span><span>住宿補助每年最高 18 萬</span></div>
+<p class="small" id="note" style="margin:12px 0 0"></p>
+<p class="small" style="margin:12px 0 0">來源：各等級額度與自付比例，<a href="https://bali.health.ntpc.gov.tw/archive/file/5bGF5a625pyN5YuZ5paH5Lu2LjIxNDE2MTMyMA==.pdf">新北市政府衛生局</a>、<a href="https://www.mohw.gov.tw/dl-95450-0fdec091-da73-42eb-9828-b897fac2a165.html">衛福部給付及支付基準</a>；住宿補助，<a href="https://mohw.gov.tw/cp-16-87895-1.html">衛福部</a>。實際以照管專員核定為準。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec alt">
+<div class="wrap">
+<div class="head"><h2>怎麼開始</h2><p>線上填寫，1 個工作天內聯絡你。</p></div>
+<ol class="steps">
+<li><h3>說說長輩的狀況</h3><p>身體狀況、長照等級、預算、家人能不能照顧，大約 5 分鐘。</p></li>
+<li><h3>我們整理選項</h3><p>算好三條路的花費，篩出條件對得上、電話確認有空床的機構。</p></li>
+<li><h3>你選、你同意</h3><p>你自己挑要參觀哪幾家、勾選同意，資料才會交給機構。</p></li>
+<li><h3>入住後我們回訪</h3><p>確認費用跟當初說的一樣、長輩住得好不好。</p></li>
+</ol>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head"><h2>安心承諾</h2></div>
+<div class="promises">
+<div><h3>不收家屬任何費用</h3><p>諮詢、比較、陪你找機構都免費。我們的收入來自合作機構，在長輩入住之後才收，也不能轉嫁到你的月費上。</p></div>
+<div><h3>不經手任何款項</h3><p>我們不代收月費、押金。入住契約由你和機構直接簽訂。</p></div>
+<div><h3>總價全部算進去</h3><p>月費之外的耗材、尿布、鼻胃管、餐費，全部問清楚寫進比較裡。一定簽書面契約，你手上要有一份。</p></div>
+<div><h3>資料經你同意才轉交</h3><p>你自己選好機構、勾選同意之後，才交給那一家。不賣給別人，也不拿去打廣告。</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head"><h2>長伴是為了回饋社會而做的</h2><p>家屬全程免費，只向合作機構收一點費用維持系統運作。以下這些情況，我們會多陪你一段。</p></div>
+<div class="tgrid">
+<a class="tcard" href="request.html#lowincome"><span class="small">如果你家是</span><b>低收入戶或中低收入戶</b><span class="small">陪你申請補助、準備評估、一起去看機構</span><span class="more">申請陪跑</span></a>
+<a class="tcard" href="request.html#neighbor"><span class="small">如果你是</span><b>里長、鄰居或志工，發現獨居長輩需要幫忙</b><span class="small">告訴你下一步、免費提供機構資料和試算</span><span class="more">替長輩詢問</span></a>
+<a class="tcard" href="request.html#partner"><span class="small">如果你是</span><b>社福團體、社區據點</b><span class="small">免費使用機構資料和補助試算工具</span><span class="more">聊聊合作</span></a>
+</div>
+<p style="margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px"><a href="guide.html">給里長、鄰居的指南：發現獨居長輩需要照顧時怎麼辦</a><a href="together.html">為什麼做、錢怎麼來、用在哪裡</a></p>
+</div>
+</section>
+
+<section class="sec alt" id="founder">
+<div class="wrap founder">
+<div>
+<h2>創辦人的話</h2>
+<p class="fq">「沒有住在一起，不代表不愛。」</p>
+</div>
+<div>
+<ol class="route">
+<li><span class="stop">小</span><div><b>從小跟祖父母分開</b><p>我們一家在國外生活，祖父母不在身邊。</p></div></li>
+<li><span class="stop">老</span><div><b>祖父母老了，兩個人也顧不了彼此</b><p>年紀大了以後，他們沒辦法再照顧對方。</p></div></li>
+<li><span class="stop">難</span><div><b>我們在國外，時間上真的不允許</b><p>沒辦法說回去就回去。家裡也沒有那麼緊密，長輩也不想搬來跟我們住。</p></div></li>
+<li class="arrive"><span class="stop">伴</span><div><b>所以我做了長伴</b><p>給跟我們一樣，人不在身邊、卻還是想把長輩顧好的家庭。</p></div></li>
+</ol>
+<p>很多人覺得，沒有親手照顧、沒有住在一起，就是不孝。我不這麼認為。每個家庭都有自己的距離和難處。重要的不是誰親手照顧，而是長輩有沒有被好好照顧，家人能不能安心。</p>
+<p>長照不是我的本業。我做長伴，是想讓人在遠方、時間不允許的家人，也有人陪著把選項看清楚。你不孤單，你也不是不孝。</p>
+<cite>長伴創辦人</cite>
+</div>
+</div>
+</section>
+
+<section class="sec" id="faq">
+<div class="wrap">
+<div class="head"><h2>常見問題</h2></div>
+<div class="faq">
+<details><summary>真的不用付錢嗎？</summary><p>不用。長伴是為了回饋社會而做的，諮詢、方案比較、陪你找機構都不向家屬收費。我們只在長輩入住合作機構之後，向機構收一點費用，用來維持網站、資料更新和顧問的運作。任何人用我們的名義要你先付錢，都不是我們。</p></details>
+<details><summary>你們會不會只推薦有付錢的機構？</summary><p>不會。符合長輩條件的機構，不管有沒有跟我們合作都會列出來，合作機構會清楚標明。要選哪一家，由你決定。</p></details>
+<details><summary>跟打 1966、找照管專員有什麼不同？</summary><p>1966 和照管專員幫你申請政府長照服務，是免費而且一定要做的第一步。我們做的是政府沒有做的部分：比較私立機構的價格和空床、把補助和月費合起來算、陪你做決定。</p></details>
+<details><summary>你們會介紹看護嗎？</summary><p>不會。我們不做看護或照服員的人力仲介，只幫你整理資訊、比較方案。</p></details>
+<details><summary>長輩有鼻胃管、失智，也找得到機構嗎？</summary><p>可以，但能收的機構比較少，所以更需要先篩選。我們會先問清楚每家機構收不收這些狀況，再列給你。</p></details>
+<details><summary>我的資料會交給誰？</summary><p>只有在你選好機構、勾選同意之後，才會交給那一家。不需要提供長輩的姓名或身分證字號就能先諮詢。</p></details>
+<details><summary>把長輩送去機構，我覺得很愧疚，怎麼辦？</summary><p>你不是不孝。很多家屬都有這種感覺。照顧是專業的事，交給有護理人員的地方，常常是對長輩最安全的選擇。你還是可以常常去看他，陪伴的方式不只一種。這段路上有任何疑問，都可以來問我們。</p></details>
+</div>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap" style="display:block">
+<div class="fcols">
+<div><h3>長伴</h3><p style="margin:0">讓每個家庭在長輩需要照顧的時候，都不孤單，都能安心做決定。</p><p style="margin:8px 0 0">家屬全程免費，不經手任何款項。</p></div>
+<div><h3>服務</h3><ul><li><a href="#calc">長照補助試算</a></li><li><a href="sample-report.html">示範報告</a></li><li><a href="request.html">免費諮詢</a></li></ul></div>
+<div><h3>關於</h3><ul><li><a href="#faq">常見問題</a></li><li><a href="together.html">回饋社會</a></li><li><a href="guide.html">獨居長輩照顧指南</a></li><li>機構合作（製作中）</li><li>個資說明（製作中）</li></ul></div>
+<div><h3>聯絡我們</h3><ul><li>LINE 官方帳號（待開通）</li><li>週一至週五 09:00–18:00</li></ul></div>
+</div>
+<div class="legal">
+<p>本服務提供長照方案整理與資訊諮詢，不是醫療建議。照顧內容請以醫師、出院準備護理師與照管專員的意見為準。</p>
+<p>補助金額依衛福部與縣市政府公告，實際以照管專員核定為準。政府長照專線：1966（免費）。</p>
+<p>我們不做看護、照服員人力仲介，也不代收任何費用。</p>
+</div>
+</div>
+</footer>
+
+<script>
+{
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+const opts=[['回家＋居家服務',8134,0],['回家＋外籍看護',30540,0],['住機構',24000,1]];
+const max=Math.max(...opts.map(o=>o[1]));
+document.getElementById('opts').innerHTML=opts.map(o=>`<div class="opt${o[2]?' pick':''}"><span>${o[0]}${o[2]?'<span class="badge">建議</span>':''}</span><b>${fmt(o[1])} 元</b><div class="track"><i style="width:${(o[1]/max*100).toFixed(1)}%"></i></div></div>`).join('');
+
+const Q={2:10020,3:15460,4:18580,5:24100,6:28070,7:32090,8:36180};
+const lv=document.getElementById('lv'),id=document.getElementById('id'),fw=document.getElementById('fw');
+lv.innerHTML=Object.keys(Q).map(k=>`<option value="${k}"${k==='5'?' selected':''}>第 ${k} 級</option>`).join('');
+const run=()=>{
+ const q=Q[lv.value]*(fw.value==='1'?0.3:1),r=+id.value;
+ document.getElementById('quota').innerHTML=`${fmt(q)} <small>元／月</small>`;
+ document.getElementById('sub').textContent=`${Math.round((1-r)*100)}%`;
+ document.getElementById('self').textContent=`${fmt(q*r)} 元`;
+ document.getElementById('note').textContent=fw.value==='1'?'有請外籍看護的家庭，只能使用額度的 30%，而且限用在專業服務。':'額度是政府每月最多幫你付的服務費用，超過的部分要自己付。';
+};
+[lv,id,fw].forEach(e=>e.addEventListener('change',run));run();
+}
+</script>
+</body>
+</html>

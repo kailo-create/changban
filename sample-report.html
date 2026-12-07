@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>長伴｜方案比較報告（示範）</title>
+<meta name="claude:search" content="A sample long-term care decision report for a family, written in Traditional Chinese with a fictional case. It compares three care options side by side with monthly out-of-pocket bars, a shortlist table of sample care homes, a 7-day to-do list and official sources. Looks like a printed advisory report or care plan handout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* VOICE tender and clear: a work document for a worried family
+   IDEA the printed care-plan report an advisor hands over at the kitchen table, in afternoon light
+   PICTURE three options as columns, true-scale monthly bars, verdict tagged on one
+   COLOUR warm white, pale wood fields, calm blue-green for the pick, apricot tags
+   TYPE Noto Serif TC titles + Noto Sans TC text
+   LAYOUT light header with case card; options in 3 columns; table, to-do, sources */
+:root{color-scheme:light;--bg:light-dark(#fbfaf7,#1a1917);--ink:light-dark(#2c2a27,#ece8e2);--soft:light-dark(#6c665e,#aaa39a);--bandtop:light-dark(#fdf3e6,#26221d);--band:linear-gradient(var(--bandtop),var(--bg));--bandink:var(--ink);--field:light-dark(#f1ece4,#24221f);--line:light-dark(#ebe5dc,#34312d);--acc:light-dark(#3d6b73,#8fbcc3);--bar:light-dark(#c9d6d6,#4a5f62);--tag:light-dark(#f6e3cf,#3a2e22);--tagink:light-dark(#8a5a2b,#e3c29c);--card:light-dark(#ffffff,#211f1c);--sun:#f2c48d;--wall:light-dark(#efe5d6,#2b2722);--plant:#7f9e8f;--wood:#c9a27e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+h3{font-size:20px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.note{display:inline-block;font-size:13px;border:1px solid currentColor;padding:2px 10px;border-radius:3px;margin-bottom:14px;opacity:.85}
+.lead{font-size:18px;max-width:46em;margin:14px 0 0;opacity:.92}
+.case{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.case div{font-size:15px}
+.case b{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.verdict{margin-top:24px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.opt{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--card)}
+.opt.pick{border:1px solid var(--acc);box-shadow:inset 0 0 0 1px var(--acc);position:relative}
+.stamp{position:absolute;top:-12px;right:16px;background:var(--tag);color:var(--tagink);font-size:13px;padding:1px 12px;border-radius:999px}
+.big{font-family:"Noto Serif TC",serif;font-size:clamp(30px,3.4vw,40px);font-weight:600;white-space:nowrap}
+.big small{font-size:15px;font-weight:400;color:var(--soft)}
+.track{height:12px;background:var(--field);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--bar);border-radius:6px}
+.pick .track i{background:var(--acc)}
+.rows{margin:0;padding:0;list-style:none;font-size:15px}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rows li span:first-child .tag{display:inline-block}
+.rows li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;padding:1px 6px;border-radius:3px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.t-o{background:light-dark(#eceff0,#22272a);color:light-dark(#3f5560,#a9bcc5)}
+.t-s{background:light-dark(#f2efea,#2a2722);color:light-dark(#6e6253,#c9bba6)}
+.pros{font-size:15px;margin:0;padding:0;list-style:none}
+.pros li{margin:3px 0}
+.fam{margin-top:auto;font-size:15px;background:var(--field);padding:10px 12px;border-radius:10px}
+.legend{font-size:14px;color:var(--soft);margin-top:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;font-weight:500;color:var(--soft)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.y{color:var(--ink);font-weight:500}
+.x{color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.todo{list-style:none;margin:0;padding:0;counter-reset:d}
+.todo li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.todo b{font-family:"Noto Serif TC",serif;font-weight:600;font-size:17px;white-space:nowrap;color:var(--ink)}
+.box{background:var(--field);border-radius:16px;padding:20px 22px;font-size:15px}
+.box ul{margin:8px 0 0;padding-left:1.2em}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:inherit}
+.src li{margin:4px 0;overflow-wrap:anywhere}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:600px){.case{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.opts{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" style="vertical-align:-8px;margin-right:8px"><circle cx="15" cy="11" r="5" fill="var(--wood)"/><circle cx="27" cy="14" r="4" fill="var(--acc)"/><path d="M6 34c0-8 4-14 9-14s9 6 9 14" fill="var(--wood)"/><path d="M19 34c0-7 3.5-12 8-12s8 5 8 12" fill="var(--acc)"/></svg>長伴<small>長照決策陪伴</small></a>
+<a href="index.html#calc">補助試算</a>
+<a href="sample-report.html" aria-current="page">示範報告</a>
+<a href="together.html">回饋社會</a>
+<a class="cta" href="request.html">留下需求</a>
+</div></nav>
+
+<header class="band top">
+<div class="wrap">
+<span class="note">示範報告：案例與機構皆為虛構，僅供討論產品樣貌</span>
+<h1>陳媽媽的照顧方案比較<br>建議先住機構，同時評估外籍看護</h1>
+<p class="lead">陳媽媽下週從醫院出院。這份報告把三種照顧方式扣掉補助後「每月實際要付多少」和「家人要扛多少」放在一起比，並列出台中市符合條件、目前有空床的機構。</p>
+<div class="case">
+<div><b>長輩</b>78 歲，中風後右側無力</div>
+<div><b>照顧需求</b>鼻胃管、需協助翻身與如廁</div>
+<div><b>長照等級（CMS）</b>第 7 級（照管專員評估）</div>
+<div><b>福利身分</b>一般戶</div>
+<div><b>家庭狀況</b>女兒在新竹上班，平日無人在家</div>
+<div><b>預算</b>每月 3 萬元以內</div>
+</div>
+<div class="verdict"><b>我們的建議：</b>平日家裡沒人能接手，先住機構最安全；每月自付約 2.4 萬，在預算內。住進去後的 3 個月內，再評估要不要申請外籍看護接回家。</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>三個方案，每月實際要付多少</h2>
+<div class="opts" id="opts"></div>
+<p class="legend">每月金額已扣除政府補助。居家服務自付＝第 7 級月額度 32,090 × 16%；專業服務自付＝額度的 30% × 16%；住宿補助＝每年最高 18 萬 ÷ 12。<span class="tag t-o">官方</span>表示金額出自政府公告，<span class="tag t-s">示範假設</span>表示這是虛構案例的假設數字，正式報告會換成實際報價。長條長度依金額等比例畫出。</p>
+</div>
+</section>
+
+<section class="band" style="background:light-dark(#f7f3ed,#201e1b)">
+<div class="wrap">
+<h2>台中市符合條件的機構（4 家有空床）</h2>
+<p style="margin:-6px 0 16px;color:var(--soft);font-size:15px">條件：收鼻胃管、離高鐵台中站 30 分鐘內、月費 4 萬以內。空床於報告日電話確認。</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>機構（示範）</th><th>區域</th><th>月費</th><th>鼻胃管</th><th>失智</th><th>空床</th><th>評鑑</th><th>合作</th><th>我們的備註</th></tr></thead>
+<tbody id="homes"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>接下來 7 天要做的事</h2>
+<ol class="todo" id="todo"></ol>
+</div>
+<div>
+<h2>這份報告的限制</h2>
+<div class="box">
+<p style="margin:0">這是決策整理，不是醫療建議。照顧內容請以醫師、出院準備護理師和照管專員的意見為準。</p>
+<ul>
+<li>補助金額依衛福部與縣市政府公告，制度常調整，申請前請打 <b>1966</b> 確認</li>
+<li>機構月費與空床是報告日的電話詢問結果，可能隨時變動</li>
+<li>標示「合作機構」的，你入住後機構會付我們介紹費（不會轉嫁給你）；推薦順序只依你家的條件排列，非合作機構也一樣列出</li>
+</ul>
+</div>
+<h2 style="margin-top:28px">資料來源</h2>
+<ul class="src">
+<li>各等級照顧及專業服務月額度（第 7 級 32,090 元）、外籍看護家庭只能用 30%、一般戶自付 16%：<a href="https://bali.health.ntpc.gov.tw/archive/file/5bGF5a625pyN5YuZ5paH5Lu2LjIxNDE2MTMyMA==.pdf">新北市政府衛生局</a>、<a href="https://www.mohw.gov.tw/dl-95450-0fdec091-da73-42eb-9828-b897fac2a165.html">衛福部給付及支付基準</a></li>
+<li>住宿式機構補助每年最高 18 萬元、按月認列：<a href="https://mohw.gov.tw/cp-16-87895-1.html">衛福部</a>、<a href="https://www.ey.gov.tw/File/D922FAA0276E7699?A=C">行政院</a></li>
+<li>外籍家庭看護平均經常性薪資約 2.1 萬元（勞動部 2025 年調查）：<a href="https://www.mol.gov.tw/1607/1632/1633/99548/">勞動部</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">示範報告 · 長伴 · 案例人物、機構名稱、月費、空床與評鑑皆為虛構，僅用於展示報告格式。</div>
+</footer>
+
+<script>
+{
+const fmt=n=>n.toLocaleString('zh-TW');
+const O='<span class="tag t-o">官方</span>',S='<span class="tag t-s">示範假設</span>';
+const opts=[
+ {name:'A. 回家，用政府居家服務',fam:'家人負擔：很重。額度換成服務時數有限，夜間和大部分白天仍要家人顧，女兒需要請長假或離職。',
+  rows:[['居家服務自付 16%',5134,O],['尿布、鼻胃管等耗材',3000,S]],
+  pros:['花費最少','長輩住在熟悉的家'],cons:['平日沒人在家，這家人做不到']},
+ {name:'B. 回家，請外籍看護',fam:'家人負擔：中等。看護入境前有空窗期要找過渡方案；放假日、生病時要有人替補。',
+  rows:[['看護薪資（參考平均）',21000,O],['就業安定費、食宿等雜支',5000,S],['專業服務自付 16%',1540,O],['尿布、鼻胃管等耗材',3000,S]],
+  pros:['一對一照顧','長期看可能比住機構省'],cons:['要等看護入境，下週出院來不及','家裡需要給看護的空間']},
+ {name:'C. 住機構',pick:1,fam:'家人負擔：輕。24 小時有護理人員，女兒週末探視即可。',
+  rows:[['機構月費（示範機構甲）',36000,S],['尿布、鼻胃管等耗材',3000,S],['住宿式機構補助',-15000,O]],
+  pros:['下週就能入住','鼻胃管有護理人員處理'],cons:['長輩可能不習慣，需要適應期']}
+];
+const tot=o=>o.rows.reduce((s,r)=>s+r[1],0);
+const max=Math.max(...opts.map(tot));
+document.getElementById('opts').innerHTML=opts.map(o=>{
+ const t=tot(o);
+ return `<article class="opt${o.pick?' pick':''}">${o.pick?'<span class="stamp">建議</span>':''}
+ <h3>${o.name}</h3>
+ <div class="big">${fmt(t)} <small>元／月</small></div>
+ <div class="track" aria-hidden="true"><i style="width:${(t/max*100).toFixed(1)}%"></i></div>
+ <ul class="rows">${o.rows.map(r=>`<li><span>${r[0]}${r[2]}</span><span>${r[1]<0?'−':''}${fmt(Math.abs(r[1]))}</span></li>`).join('')}</ul>
+ <ul class="pros">${o.pros.map(p=>`<li>✓ ${p}</li>`).join('')}${o.cons.map(p=>`<li style="color:var(--soft)">✗ ${p}</li>`).join('')}</ul>
+ <div class="fam">${o.fam}</div></article>`;
+}).join('');
+
+const homes=[
+ ['示範機構甲','北屯區',36000,1,1,'2 床','優等','合作機構','離高鐵近；有復健師駐點，最符合條件'],
+ ['示範機構乙','西屯區',38500,1,0,'1 床','甲等','—','環境新；不收失智，日後若退化需轉院'],
+ ['示範機構丙','南屯區',33000,1,1,'1 床','甲等','—','最便宜；四人房為主，探視時間較短'],
+ ['示範機構丁','北區',39500,1,1,'3 床','優等','合作機構','有單人房（另加價）；離醫學中心近']
+];
+const yn=v=>v?'<span class="y">收</span>':'<span class="x">不收</span>';
+document.getElementById('homes').innerHTML=homes.map(h=>`<tr><td><b>${h[0]}</b></td><td>${h[1]}</td><td class="n">${fmt(h[2])}</td><td>${yn(h[3])}</td><td>${yn(h[4])}</td><td>${h[5]}</td><td>${h[6]}</td><td>${h[7]}</td><td>${h[8]}</td></tr>`).join('');
+
+const todo=[
+ ['第 1 天','打電話給示範機構甲、丁預約參觀，空床可能很快被訂走'],
+ ['第 2 天','參觀機構，重點確認：氣味、人力、鼻胃管怎麼照顧'],
+ ['第 3 天','跟出院準備護理師確認出院日期，請醫院開診斷證明'],
+ ['第 4 天','簽約前確認：月費包含哪些、耗材怎麼收、押金怎麼退'],
+ ['第 5 天','入住後向台中市政府申請住宿式機構補助（按月認列）'],
+ ['第 6–7 天','約 30 分鐘電話諮詢：入住適應情況、要不要開始申請外籍看護']
+];
+document.getElementById('todo').innerHTML=todo.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join('');
+
+const ths=[...document.querySelectorAll('.stack thead th')].map(th=>th.textContent);
+document.querySelectorAll('.stack tbody tr').forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=ths[i]||''));
+}
+</script>
+</body>
+</html>
